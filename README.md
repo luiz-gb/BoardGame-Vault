@@ -22,7 +22,7 @@ Sistema para gerenciamento de jogos de tabuleiro.
 ## 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/luiz-gb/BoardGame-Vault.git
 2. Instalar dependências
 Frontend
 
