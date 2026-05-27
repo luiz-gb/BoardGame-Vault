@@ -1,0 +1,20 @@
+[
+  {
+    "id": "87e5d043-32cc-4e94-91ab-7566f98da695",
+    "name": "luiz",
+    "email": "luizmiguelgb@gmail.com",
+    "password": "$2b$10$XpMCdQTL1uAGpP6UlXHLjO0VBApzZ0g2vbx0gfHrfReSaTL/d9auG"
+  },
+  {
+    "id": "bbbef7ef-2120-4c4a-bd0c-94cea449d904",
+    "name": "Luiz Miguel",
+    "email": "luizmiguelgb5@gmail.com",
+    "password": "$2b$10$oFFfBBBzLrlxvm.2/poabO8wXbtEv2hYG0VKvdAE2l6F69BqV3x.S"
+  },
+  {
+    "id": "882ccfa5-dba0-4b78-b83c-1034cd3e13cf",
+    "name": "Junior",
+    "email": "juniorlima@gmail.com",
+    "password": "$2b$10$L.BbWx2JPwhQcFjcWGAEnuxq1f0sIh.QsOHDKOYKcIYj2GLUMJnqG"
+  }
+]

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardGame Vault - Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body>
+  <section id="dashboard-screen" class="dashboard-screen">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <h1 class="brand brand-sm">BoardGame <span>Vault</span></h1>
+        <div class="user-area">
+          <div class="user-profile">
+            <div class="avatar" id="user-avatar" aria-hidden="true">U</div>
+            <span class="user-name" id="user-name">Usuário</span>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <input type="search" id="search-input" placeholder="Buscar por nome do jogo..." aria-label="Buscar jogo" />
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="open-filter-btn" class="btn btn-outline" title="Abrir opções de filtro">
+            <span aria-hidden="true">🎛</span> Filtros
+          </button>
+          <button type="button" id="add-game-btn" class="btn btn-primary">+ Adicionar Jogo</button>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong class="stat-value" id="stat-total">0</strong>
+        </div>
+        <div class="stat-card stat-quero">
+          <span class="stat-label">Quero Jogar</span>
+          <strong class="stat-value" id="stat-quero">0</strong>
+        </div>
+        <div class="stat-card stat-jogando">
+          <span class="stat-label">Jogando</span>
+          <strong class="stat-value" id="stat-jogando">0</strong>
+        </div>
+        <div class="stat-card stat-zerado">
+          <span class="stat-label">Zerado</span>
+          <strong class="stat-value" id="stat-zerado">0</strong>
+        </div>
+        <div class="stat-card stat-vendido">
+          <span class="stat-label">Vendido</span>
+          <strong class="stat-value" id="stat-vendido">0</strong>
+        </div>
+        <div class="stat-card stat-emprestado">
+          <span class="stat-label">Emprestado</span>
+          <strong class="stat-value" id="stat-emprestado">0</strong>
+        </div>
+      </div>
+
+      <div id="games-grid" class="games-grid">
+      </div>
+      <p id="empty-state" class="empty-state hidden">Nenhum jogo encontrado.</p>
+    </main>
+  </section>
+
+  <div id="game-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+    <div class="modal">
+      <header class="modal-header">
+        <h2 id="game-modal-title">Adicionar Novo Jogo</h2>
+        <button type="button" id="modal-close" class="btn-icon" aria-label="Fechar">×</button>
+      </header>
+      <form id="game-form" class="form">
+        <div class="form-group">
+          <label for="game-name-input">Nome <span class="required">*</span></label>
+          <input type="text" id="game-name-input" name="name" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="game-category-input">Categoria <span class="required">*</span></label>
+            <input type="text" id="game-category-input" name="category" required />
+          </div>
+          <div class="form-group">
+            <label for="game-players-input">Número de Jogadores <span class="required">*</span></label>
+            <input type="text" id="game-players-input" name="players" placeholder="Ex.: 2-4" required />
+          </div>
+          <div class="form-group">
+            <label for="game-time-input">Tempo Médio de Partida (min)</label>
+            <input type="number" id="game-time-input" name="time" placeholder="Ex.: 60" />
+          </div>
+          <div class="form-group">
+            <label for="game-status-input">Status do Jogo <span class="required">*</span></label>
+            <select id="game-status-input" name="status" required>
+              <option value="QUERO_JOGAR">Quero Jogar</option>
+              <option value="JOGANDO">Jogando</option>
+              <option value="ZERADO">Zerado</option>
+              <option value="VENDIDO">Vendido</option>
+              <option value="EMPRESTADO">Emprestado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="game-notes-input">Observações</label>
+          <textarea id="game-notes-input" name="notes" rows="3"></textarea>
+        </div>
+        <div id="game-form-error" class="error-message hidden" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="filter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title">
+    <div class="modal">
+      <header class="modal-header">
+        <h2 id="filter-modal-title">Filtrar Jogos</h2>
+        <button type="button" id="filter-close" class="btn-icon" aria-label="Fechar">×</button>
+      </header>
+      <form id="filter-form" class="form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="filter-min-players">Mínimo de Jogadores</label>
+            <input type="number" id="filter-min-players" name="minPlayers" min="1" placeholder="Ex.: 1" />
+          </div>
+          <div class="form-group">
+            <label for="filter-max-players">Máximo de Jogadores</label>
+            <input type="number" id="filter-max-players" name="maxPlayers" min="1" placeholder="Ex.: 4" />
+          </div>
+          <div class="form-group">
+            <label for="filter-min-time">Tempo Mínimo (min)</label>
+            <input type="number" id="filter-min-time" name="minTime" min="1" placeholder="Ex.: 30" />
+          </div>
+          <div class="form-group">
+            <label for="filter-max-time">Tempo Máximo (min)</label>
+            <input type="number" id="filter-max-time" name="maxTime" min="1" placeholder="Ex.: 120" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status">
+              <option value="">Todos os status</option>
+              <option value="QUERO_JOGAR">Quero Jogar</option>
+              <option value="JOGANDO">Jogando</option>
+              <option value="ZERADO">Zerado</option>
+              <option value="VENDIDO">Vendido</option>
+              <option value="EMPRESTADO">Emprestado</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions" style="justify-content: space-between;">
+          <button type="button" id="filter-clear" class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);">Limpar Filtros</button>
+          <div style="display: flex; gap: 0.6rem;">
+            <button type="button" id="filter-cancel" class="btn btn-outline">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Aplicar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

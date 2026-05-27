@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardGame Vault - Cadastro</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./register.js"></script>
+</head>
+<body>
+  <section id="register-screen" class="auth-screen">
+    <div class="auth-card auth-card-wide">
+      <header class="auth-header">
+        <h1 class="brand">BoardGame <span>Vault</span></h1>
+        <p class="auth-subtitle">Crie sua conta e comece sua coleção.</p>
+      </header>
+
+      <div id="register-error" class="error-message hidden" role="alert"></div>
+      <div id="register-success" class="success-message hidden" role="status"></div>
+
+      <form id="register-form" class="form" >
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reg-name">Nome Completo <span class="required">*</span></label>
+            <input type="text" id="reg-name" name="name" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">E-mail <span class="required">*</span></label>
+            <input type="email" id="reg-email" name="email" placeholder="voce@exemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Senha <span class="required">*</span></label>
+            <input type="password" id="reg-password" name="password" placeholder="••••••••" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password-confirm">Confirmação de Senha <span class="required">*</span></label>
+            <input type="password" id="reg-password-confirm" name="passwordConfirm" placeholder="••••••••" required />
+          </div>
+          <!-- <div class="form-group form-group-full">
+            <label for="reg-bio">Bio</label>
+            <textarea id="reg-bio" name="bio" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+          </div> -->
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+      </form>
+
+      <p class="auth-switch">
+        Já tenho uma conta.
+        <a href="../login/" id="go-to-login" class="link-button">Fazer Login</a>
+      </p>
+    </div>
+  </section>
+</body>
+</html>

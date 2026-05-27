@@ -1,0 +1,63 @@
+[
+  {
+    "id": "32fbf302-ff73-403c-8611-5d43a303225f",
+    "userId": "87e5d043-32cc-4e94-91ab-7566f98da695",
+    "name": "Tabuleiro",
+    "category": "pa 2",
+    "players": "2-4",
+    "status": "EMPRESTADO",
+    "createdAt": "2026-05-19T14:23:56.071Z",
+    "updatedAt": "2026-05-19T14:23:56.071Z"
+  },
+  {
+    "id": "9f139704-2b98-4d9f-b528-ee9bdf4b9c1f",
+    "userId": "87e5d043-32cc-4e94-91ab-7566f98da695",
+    "name": "Tabuleiro",
+    "category": "pa 2",
+    "players": "2-4",
+    "status": "EMPRESTADO",
+    "createdAt": "2026-05-19T14:24:00.326Z",
+    "updatedAt": "2026-05-19T14:24:00.327Z"
+  },
+  {
+    "id": "2600c10c-b05d-4071-9fde-1adbb9be126d",
+    "userId": "87e5d043-32cc-4e94-91ab-7566f98da695",
+    "name": "Tabuleiro",
+    "category": "pa 2",
+    "players": "2-4",
+    "status": "VENDIDO",
+    "createdAt": "2026-05-19T14:24:09.542Z",
+    "updatedAt": "2026-05-19T14:24:09.542Z"
+  },
+  {
+    "id": "b9e4649e-3325-4634-995c-f6c2a47fe75e",
+    "userId": "882ccfa5-dba0-4b78-b83c-1034cd3e13cf",
+    "name": "Junio 1",
+    "category": "teste",
+    "players": "1",
+    "status": "QUERO_JOGAR",
+    "createdAt": "2026-05-27T00:36:45.819Z",
+    "updatedAt": "2026-05-27T00:36:45.819Z"
+  },
+  {
+    "id": "772438f7-1bed-42b0-b2f6-4e2e096ee556",
+    "userId": "882ccfa5-dba0-4b78-b83c-1034cd3e13cf",
+    "name": "junior 2",
+    "category": "2",
+    "players": "2",
+    "status": "VENDIDO",
+    "createdAt": "2026-05-27T00:36:55.438Z",
+    "updatedAt": "2026-05-27T00:36:55.438Z"
+  },
+  {
+    "id": "6c22aaf1-7beb-4385-8005-9af704444600",
+    "userId": "bbbef7ef-2120-4c4a-bd0c-94cea449d904",
+    "name": "Teste",
+    "category": "teste",
+    "players": "1",
+    "playTime": 30,
+    "status": "QUERO_JOGAR",
+    "createdAt": "2026-05-27T00:39:11.435Z",
+    "updatedAt": "2026-05-27T00:39:11.435Z"
+  }
+]
